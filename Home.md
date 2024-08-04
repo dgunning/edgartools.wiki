@@ -4,4 +4,4 @@
 
 ---
 
-### [🔎 Finding things with Edgartools](FindingThings.md)
+#### [🔎 Finding things with Edgartools](https://github.com/dgunning/edgartools/wiki/FindingThings)
