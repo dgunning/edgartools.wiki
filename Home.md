@@ -1,1 +1,7 @@
-Welcome to the edgartools wiki!
+# Edgartools Documentation
+
+# Contents
+
+---
+
+### [🔎 Finding things with Edgartools](FindingThings.md)
