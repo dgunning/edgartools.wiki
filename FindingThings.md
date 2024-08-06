@@ -1,4 +1,4 @@
-# 🔎 Finding Things with edgartools
+# 🔎 Finding things with edgartools
 
 This guide provides examples of how to use the `find` function to locate filings, entities, companies, funds, and other types of SEC data.
 
