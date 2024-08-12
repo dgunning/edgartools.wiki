@@ -70,6 +70,17 @@ This is useful if the facts have dimensions, which simple XBRL do not. We will l
 XBRLData is the container for all the XBRL data extracted from the filing. It contains the `XBRLInstance` as well as the `labels`, `presentation`, `calculations` and other data that is extracted from the filing.
 Importantly, it contains all the `Statement`'s extracted from the filing. These are shown when displaying the `XBRLData` object.
 
+### Key Methods:
+
+- `parse(instance_xml, presentation_xml, labels, calculations)`: Class method to parse XBRL documents from XML strings.
+- `extract(filing)`: Class method to create an `XBRLData` instance from a `Filing` object.
+- `get_statement(statement_name, ...)`: Retrieves a specific financial statement as a pandas DataFrame.
+- `list_statement_definitions()`: Returns a list of available statement names.
+- `get_concept_for_label(label)`: Finds the concept corresponding to a given label.
+- `get_labels_for_concept(concept)`: Retrieves all labels for a given concept.
+
+
+
 ```python
 filing = filings[2]
 xbrl_data = filing.xbrl()
@@ -77,4 +88,30 @@ xbrl_data = filing.xbrl()
 
 ![XBRL Data](images/xbrl-data.png)
 
+## Accessing Statements
+ 
+A `Statement` is a single table from the XBRL data. This could be the financial statements like the **balance sheet**, **income statement**, or **cash flow statement**, or it could be a table with text content like disclosure text.
+The first few statements in the `XBRLData` object are usually the **CoverPage** (also called **DocumentAndEntityInformtion**, and the financial statements.
+
+Statement names are not standard among companies, so the statements table allows you to access specific statements by name or index.
+
+## The Statements object
+The `XBRLData` object contains a `Statements` variable which contains a list of statements. You can access these using the bracket `[]` notation or by name using the `get_statement` function.
+
+
+### Get a statement by index
+Choose one of the statements from the list of statements in the `XBRLData` object using the index.
+
+```python
+statement = xbrl_data.statements[0]
+```
+
+### Get a statement by name
+Choose one of the statements from the list of statements in the `XBRLData` object.
+
+```python
+statement = xbrl_data.get_statement("CONSOLIDATEDSTATEMENTOFOPERATIONS")
+```
+
+![Consolidated Statement](images/consolidated-statement.png)
 
