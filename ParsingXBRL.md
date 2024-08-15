@@ -45,25 +45,89 @@ The XBRL parser is integrated within edgartools so it is as simple as calling `f
 - If there are multiple XBRL attachments this will return an `XBRLData` object.
 
 
-## XBRLInstance
+## XBRL Instance
 
-The `XBRLInstance` object contains the data extracted from the XBRL instance document in a dataframe `facts`. For example, see the XBRL Instance for a **424B4**.
+The `XBRLInstance` object contains the **facts** extracted from the XBRL instance document in a dataframe `facts`. 
+
+### Key methods and attributes
+
+- `facts`: A pandas DataFrame containing the facts extracted from the XBRL instance document.
+- `query_facts(concept=None, period=None, dimensions=None)`: Query the facts in the dataframe
+- `dimensions`: Show the dimensions in the XBRL instance
+- `get_all_dimensions`: List all the dimensions in the XBRL instance
+- `get_dimension_values`: Get the values for a specific dimension e.g. `get_dimension_values("us-gaap:ProductOrServiceAxis")`
+
+## Dimensions
+The `dimensions` attribute shows the dimensions in the XBRL instance.
+
+```python
+instance.dimensions
+```
+
+![Dimensions](images/instance_dimensions.png)
+
+## Selecting dimensions
+
+### Selecting a dimension by index
+You can select a dimension by index using the bracket `[]` notation.
+
+```python
+instance.dimensions[0]
+```
+
+### Selecting a dimension by name
+You can select a dimension by name using the `get_dimension` method. Because this can return potentially several values the object returned is
+a `DimensionValue`
+
+```python
+instance.dimensions["ecd:IndividualAxis"]
+>>> Dimension(name='ecd:IndividualAxis', values=['aapl:DeirdreOBrienMember', 'aapl:JeffWilliamsMember'])
+```
+### Selecting a dimension by the name and value
+You can again select a dimension by name and value using a tuple. Then you can get the facts for that dimension.
+
+```python
+dimension_value = instance.dimensions[('srt:ConsolidationItemsAxis', 'us-gaap:CorporateNonSegmentMember')] 
+>>> DimensionValue(dimension='srt:ConsolidationItemsAxis', value='us-gaap:CorporateNonSegmentMember')
+
+dimension_value.get_facts()
+```
+
+![Dimension Value Facts](images/dimension_value_facts.png)
+
+### Getting a dimension
+You can get the values for a specific dimension using the `get_dimension_values` method.
+
+```python
+instance.get_dimension_values("us-gaap:ProductOrServiceAxis")
+```
+
+### Facts Dataframe
+For example, see the XBRL Instance for a **424B4**.
 This has 8 facts in the dataframe.
 
 
 ![Instance Facts Dataframe](images/instance-facts.png)
 
-You can query the underlying facts using pandas syntax
+You can query the underlying facts by using the `query` method on the `facts` dataframe, using pandas syntax
 
 ```python
 instance.facts.query("concept=='ffd:FormTp'")
 ```
-
-Alternatively you can use the convenience function
+## Querying Facts
+Alternatively you can use the convenience function `query_facts` on the `XBRLInstance` object.
 ```python
 instance.query_facts(concept='ffd:FormTp')
 ```
-This is useful if the facts have dimensions, which simple XBRL do not. We will look at dimensioned facts later.
+This is useful if the facts have dimensions
+
+```python
+instance.query_facts(dimensions={'srt:ProductOrServiceAxis': 'aapl:IPhoneMember'},
+                     end_date='2023-09-30'
+                    )
+```
+
+![Query Facts Dataframe](images/query_facts.png)
 
 ## XBRLData
 
