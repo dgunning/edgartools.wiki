@@ -96,8 +96,11 @@ The first few statements in the `XBRLData` object are usually the **CoverPage** 
 Statement names are not standard among companies, so the statements table allows you to access specific statements by name or index.
 
 ## The Statements object
-The `XBRLData` object contains a `Statements` variable which contains a list of statements. You can access these using the bracket `[]` notation or by name using the `get_statement` function.
+The `XBRLData` object contains a `Statements` variable which contains a list of statements. 
 
+![Statements](images/statements.png)
+
+You can access these using the bracket `[]` notation or by name using the `get_statement` function.
 
 ### Get a statement by index
 Choose one of the statements from the list of statements in the `XBRLData` object using the index.
